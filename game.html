@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DFA/NFA Game</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <div class="container">
+    <h1 class="title">DFA / NFA Simulator</h1>
+
+    <div class="game-header">
+      <div class="info">
+        <p id="modeDisplay"></p>
+        <p id="levelDisplay"></p>
+      </div>
+      <div class="coin-box">💰 Coins: <span id="coins">0</span></div>
+    </div>
+
+    <div id="levelDescription" class="level-description"></div>
+
+    <div class="simulator-area">
+      <canvas id="automataCanvas" width="600" height="400"></canvas>
+    </div>
+
+    <div id="stateTracker" class="state-tracker" style="display:none;">
+      <span class="label">Current States:</span> <span id="currentStatesDisplay">{q0}</span>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="inputString" placeholder="Enter input string" />
+      <button id="runBtn">▶ Run</button>
+      <button id="pauseBtn">⏸ Pause</button>
+      <button id="resetBtn">🔁 Reset</button>
+    </div>
+
+    <div class="result" id="resultDisplay"></div>
+
+    <button class="back-btn" onclick="window.location.href='levels.html'">⬅ Back</button>
+  </div>
+
+  <!-- Stars Background -->
+  <div class="stars"></div>
+  <div class="shooting-stars"></div>
+
+  <script src="js/effects.js"></script>
+  <script src="js/game.js"></script>
+</body>
+
+</html>

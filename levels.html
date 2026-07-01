@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Levels - DFA/NFA Game</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Background Video -->
+  <video autoplay loop muted id="bgVideo">
+    <source id="videoSource" src="" type="video/mp4">
+  </video>
+
+  <div class="levels-container">
+    <h1 id="modeTitle"></h1>
+
+    <div id="levelsContainer" class="levels-grid"></div>
+
+    <button class="back-btn" onclick="window.location.href='mode.html'">⬅ Back</button>
+  </div>
+
+  <!-- Levels Logic -->
+  <script src="js/levels.js"></script>
+
+  <!-- Mode-based Background & Title -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      const mode = localStorage.getItem('selectedMode') || 'DFA';
+      const videoSource = document.getElementById('videoSource');
+      const title = document.getElementById('modeTitle');
+
+      title.textContent = `Select a ${mode} Level`;
+
+      if (mode === "DFA") {
+        videoSource.src = "assets/videos/dfa-bg.mp4";
+      } else {
+        videoSource.src = "assets/videos/nfa-bg.mp4";
+      }
+
+      const video = document.getElementById('bgVideo');
+      video.load();
+      video.play();
+    });
+  </script>
+
+</body>
+</html>

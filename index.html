@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DFA/NFA Simulator Game</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <div class="container" id="mainContainer">
+    <h1 class="title">DFA / NFA Simulator Game</h1>
+
+    <div class="coin-box">💰 Coins: <span id="coins">0</span></div>
+
+    <div class="menu-buttons">
+      <button class="tap-btn" data-sound="tap" onclick="window.location.href='mode.html'">▶ Play</button>
+      <button class="tap-btn" data-sound="tap" onclick="toggleSettings()">⚙ Settings</button>
+      <button class="tap-btn" data-sound="tap" onclick="alert('Use DFA or NFA rules to build automata!')">❓
+        Help</button>
+    </div>
+
+    <div id="settingsModal" class="modal">
+      <h2>Settings</h2>
+      <label>
+        Music:
+        <input type="checkbox" id="musicToggle" checked>
+      </label>
+      <label>
+        Brightness:
+        <input type="range" id="brightness" min="50" max="100" value="100">
+      </label>
+      <button id="settingsBtn" class="tap-btn" data-sound="tap">⚙ Settings</button>
+
+    </div>
+  </div>
+  <!-- 🌠 Falling Stars Background -->
+  <div class="stars"></div>
+  <div class="shooting-stars"></div>
+
+
+  <!-- 🎵 Background Music -->
+  <audio id="bgMusic" src="assets/sounds/bg-music.mp3" loop></audio>
+
+  <!-- 🔊 Tap Sound -->
+  <audio id="tapSound" src="assets/sounds/tap.mp3"></audio>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

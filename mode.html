@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Mode - DFA/NFA Game</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- 🎬 Background Video -->
+  <video autoplay muted loop id="bgVideo">
+    <source id="videoSource" src="assets/videos/mode-default.mp4" type="video/mp4">
+  </video>
+
+  <div class="container">
+    <h1 class="title">Choose Your Mode</h1>
+
+    <div class="mode-options">
+      <!-- 🎯 DFA Mode -->
+      <div class="mode-card dfa-card" onclick="previewMode('DFA')">
+        <h2>🎯 DFA Mode</h2>
+        <p>Deterministic Finite Automata</p>
+      </div>
+
+      <!-- 🌊 NFA Mode -->
+      <div class="mode-card nfa-card" onclick="previewMode('NFA')">
+        <h2>🌊 NFA Mode</h2>
+        <p>Non-Deterministic Finite Automata</p>
+      </div>
+    </div>
+    <!-- 🌠 Falling Stars Background -->
+    <div class="stars"></div>
+    <div class="shooting-stars"></div>
+
+
+    <!-- 🔙 Back Button -->
+    <button id="backBtn" class="back-btn tap-btn" onclick="goBack()">⬅ Back</button>
+  </div>
+
+  <!-- Optional Tap Sound (reuses your global one if exists) -->
+  <audio id="tapSound" src="assets/sounds/tap.mp3"></audio>
+
+  <script>
+    function goBack() {
+      const tapSound = document.getElementById('tapSound');
+      if (tapSound) {
+        tapSound.currentTime = 0;
+        tapSound.play();
+      }
+      window.location.href = 'index.html';
+    }
+  </script>
+
+  <script src="js/mode.js"></script>
+</body>
+
+</html>
